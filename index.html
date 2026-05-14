@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Arpita ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #f0dcac;
+  --rose: #e8a0b0;
+  --rose-dark: #c4687d;
+  --cream: #f8f4ec;
+  --deep: #04040f;
+  --mid: #0d0d2b;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+#starCanvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+section {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 70px 20px;
+}
+
+/* ───── HERO ───── */
+#hero { text-align: center; }
+
+.hero-eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100; font-size: 0.7rem;
+  letter-spacing: 0.55em; text-transform: uppercase;
+  color: var(--gold); opacity: 0;
+  animation: fadeUp 1s ease forwards 0.6s;
+}
+
+.hero-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(5.5rem, 17vw, 12rem);
+  background: linear-gradient(135deg, #c9a84c 0%, #f0dcac 40%, #e8a0b0 70%, #c9a84c 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: gradientShift 4s ease infinite, fadeUp 1.3s ease forwards 1.1s;
+  opacity: 0; line-height: 1.1;
+  filter: drop-shadow(0 0 35px rgba(201,168,76,0.35));
+}
+
+.hero-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100; font-size: 0.75rem;
+  letter-spacing: 0.55em; text-transform: uppercase;
+  color: var(--rose); margin-top: 8px;
+  opacity: 0; animation: fadeUp 1s ease forwards 1.8s;
+}
+
+.hero-line {
+  width: 0; height: 1px; max-width: 220px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 28px auto;
+  animation: lineGrow 1.5s ease forwards 2.3s;
+}
+
+.hero-verse {
+  font-style: italic; font-weight: 300;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: rgba(248,244,236,0.8); max-width: 500px;
+  line-height: 1.9; opacity: 0;
+  animation: fadeUp 1s ease forwards 2.8s;
+}
+
+.scroll-cue {
+  position: absolute; bottom: 35px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem; letter-spacing: 0.45em;
+  color: rgba(201,168,76,0.45);
+  animation: floatBob 2s ease-in-out infinite 4s, fadeUp 1s ease forwards 4s;
+  opacity: 0;
+}
+
+/* ───── SHAYARI ───── */
+#shayari { background: linear-gradient(180deg, transparent, rgba(20,8,40,0.5), transparent); }
+
+.petals {
+  position: absolute; inset: 0;
+  overflow: hidden; pointer-events: none;
+}
+.petal {
+  position: absolute; top: -60px;
+  width: 16px; height: 20px;
+  background: radial-gradient(ellipse at 30% 30%, #f9b8c8, #c4687d);
+  border-radius: 140% 0 140% 0;
+  animation: petalFall linear infinite;
+}
+.petal:nth-child(1)  { left: 4%;  animation-duration: 8s;   animation-delay: 0s;    width: 13px; opacity: .7; }
+.petal:nth-child(2)  { left: 11%; animation-duration: 10s;  animation-delay: 1.2s;  opacity: .5; }
+.petal:nth-child(3)  { left: 19%; animation-duration: 7s;   animation-delay: 2.1s;  width: 11px; }
+.petal:nth-child(4)  { left: 27%; animation-duration: 11s;  animation-delay: 0.4s;  opacity: .6; }
+.petal:nth-child(5)  { left: 36%; animation-duration: 9s;   animation-delay: 1.7s;  width: 15px; }
+.petal:nth-child(6)  { left: 44%; animation-duration: 8.5s; animation-delay: 3s;    opacity: .8; }
+.petal:nth-child(7)  { left: 52%; animation-duration: 12s;  animation-delay: 0.7s;  width: 12px; }
+.petal:nth-child(8)  { left: 61%; animation-duration: 7.5s; animation-delay: 2.3s;  }
+.petal:nth-child(9)  { left: 69%; animation-duration: 9.5s; animation-delay: 1.1s;  opacity: .5; }
+.petal:nth-child(10) { left: 77%; animation-duration: 10.5s;animation-delay: 0.3s;  width: 14px; }
+.petal:nth-child(11) { left: 85%; animation-duration: 8s;   animation-delay: 2.6s;  opacity: .7; }
+.petal:nth-child(12) { left: 92%; animation-duration: 11.5s;animation-delay: 1.9s;  width: 10px; }
+.petal:nth-child(13) { left: 14%; animation-duration: 9s;   animation-delay: 4s;    }
+.petal:nth-child(14) { left: 48%; animation-duration: 10s;  animation-delay: 3.6s;  opacity: .6; }
+.petal:nth-child(15) { left: 73%; animation-duration: 8.5s; animation-delay: 4.8s;  width: 16px; }
+
+.shayari-card {
+  max-width: 680px; width: 92%;
+  padding: 52px 42px; text-align: center;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 3px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  opacity: 0; transform: translateY(35px);
+  transition: opacity 1.1s ease, transform 1.1s ease;
+}
+.shayari-card.in { opacity: 1; transform: translateY(0); }
+
+.shayari-card::before {
+  content: '✦';
+  position: absolute; top: -13px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--deep); padding: 0 16px;
+  color: var(--gold); font-size: 1rem;
+}
+.shayari-card::after {
+  content: ''; position: absolute; inset: -1px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.25), transparent 50%, rgba(232,160,176,0.15));
+  z-index: -1; pointer-events: none;
+}
+
+.card-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.58rem; letter-spacing: 0.52em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.shayari-lines {
+  font-size: clamp(1.05rem, 2.4vw, 1.38rem);
+  font-weight: 300; line-height: 2.05;
+  font-style: italic;
+}
+.shayari-lines .r { color: var(--rose); font-style: normal; font-weight: 400; }
+.shayari-lines .g { color: var(--gold-light); }
+
+.micro-line {
+  width: 36px; height: 1px;
+  background: rgba(201,168,76,0.4);
+  margin: 22px auto;
+}
+
+/* ───── CAKE ───── */
+#cake-section { text-align: center; gap: 0; }
+
+.cake-wrap { position: relative; width: 220px; margin: 0 auto 20px; }
+
+.candles-row {
+  display: flex; justify-content: center;
+  gap: 14px; margin-bottom: -4px;
+  position: relative; z-index: 3;
+}
+.candle { position: relative; width: 10px; }
+.candle-body {
+  width: 10px; height: 32px; border-radius: 3px;
+}
+.c1 .candle-body { background: linear-gradient(180deg,#ff6b9d,#c9184a); }
+.c2 .candle-body { background: linear-gradient(180deg,#a8edea,#26c6da); }
+.c3 .candle-body { background: linear-gradient(180deg,#ffd700,#f77f00); }
+.c4 .candle-body { background: linear-gradient(180deg,#b5ead7,#06d6a0); }
+.c5 .candle-body { background: linear-gradient(180deg,#e0b4f5,#9b59b6); }
+
+.flame-wrap {
+  position: absolute; top: -20px; left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 18px;
+}
+.flame-outer {
+  width: 10px; height: 18px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 80%, #fff 0%, #ffd700 35%, #ff9500 65%, transparent 100%);
+  transform-origin: bottom center;
+  animation: flicker 0.25s ease-in-out infinite alternate;
+}
+.candle.out .flame-wrap { display: none; }
+.candle.out .candle-body { filter: grayscale(0.5) brightness(0.7); }
+
+/* Three-tier cake */
+.tier { margin: 0 auto; position: relative; border-radius: 8px; }
+.tier-top {
+  width: 100px; height: 38px;
+  background: linear-gradient(135deg,#be185d,#db2777,#f472b6);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.tier-top::before {
+  content: ''; position: absolute;
+  top: -9px; left: 0; right: 0; height: 14px;
+  background: linear-gradient(90deg,#fff8,#fff,#fff8);
+  border-radius: 5px;
+}
+.tier-mid {
+  width: 155px; height: 48px;
+  background: linear-gradient(135deg,#6d28d9,#7c3aed,#a78bfa);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.4);
+  margin-top: -2px;
+}
+.tier-mid::before {
+  content: ''; position: absolute;
+  top: -8px; left: 0; right: 0; height: 12px;
+  background: linear-gradient(90deg,#ffd70099,#ffd700,#ffd70099);
+  border-radius: 4px;
+}
+.tier-base {
+  width: 220px; height: 58px;
+  background: linear-gradient(135deg,#7c3110,#a0522d,#cd853f);
+  border-radius: 8px; margin-top: -2px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.tier-base::before {
+  content: ''; position: absolute;
+  top: -9px; left: 0; right: 0; height: 14px;
+  background: linear-gradient(90deg,#f8c8d4cc,#f8c8d4,#f8c8d4cc);
+  border-radius: 6px;
+}
+.dots-row {
+  position: absolute; bottom: 10px;
+  left: 0; right: 0;
+  display: flex; justify-content: center; gap: 9px;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+
+.cake-hint {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem; letter-spacing: 0.38em;
+  color: rgba(255,255,255,0.3); margin-top: 10px;
+}
+
+.blow-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 13px 38px; margin-top: 32px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.32em;
+  text-transform: uppercase; cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+.blow-btn:hover { background: var(--gold); color: var(--deep); transform: scale(1.03); }
+.blow-btn:active { transform: scale(0.97); }
+
+.wish-reveal {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--rose); margin-top: 18px;
+  opacity: 0; transform: scale(0.85);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  height: 50px;
+}
+.wish-reveal.show { opacity: 1; transform: scale(1); }
+
+/* ───── LETTER ───── */
+#letter-section {
+  background: linear-gradient(180deg, transparent, rgba(20,8,40,0.7), transparent);
+}
+.letter-inner {
+  max-width: 600px; width: 92%;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 1.1s ease, transform 1.1s ease;
+}
+.letter-inner.in { opacity: 1; transform: translateY(0); }
+
+.letter-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.58rem; letter-spacing: 0.52em;
+  text-transform: uppercase; color: var(--gold);
+  text-align: center; margin-bottom: 38px;
+}
+.letter-text {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-weight: 300; line-height: 2.25;
+  color: rgba(248,244,236,0.88);
+}
+.letter-text p { margin-bottom: 22px; }
+.letter-text em { color: var(--rose); font-style: italic; }
+.letter-text strong { color: var(--gold-light); font-weight: 400; }
+.letter-sign {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.6rem; color: var(--gold);
+  text-align: right; margin-top: 12px;
+  opacity: 0; transition: opacity 1s ease 0.5s;
+}
+.letter-inner.in .letter-sign { opacity: 1; }
+
+/* ───── FINALE ───── */
+#finale { text-align: center; overflow: hidden; }
+#fwCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.finale-inner { position: relative; z-index: 2; }
+.finale-big {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold-light), var(--rose));
+  background-size: 300% 300%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: gradientShift 3s ease infinite;
+  filter: drop-shadow(0 0 25px rgba(201,168,76,0.45));
+  line-height: 1.15;
+}
+.finale-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100; font-size: 0.7rem;
+  letter-spacing: 0.55em; text-transform: uppercase;
+  color: var(--rose); margin-top: 12px;
+}
+.finale-emoji {
+  font-size: 1.4rem; margin-top: 28px;
+  letter-spacing: 12px;
+  animation: floatBob 1.8s ease-in-out infinite;
+}
+
+/* ───── KEYFRAMES ───── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes lineGrow {
+  from { width: 0; } to { width: 220px; }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes petalFall {
+  0%   { transform: translateY(-60px) translateX(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: .75; }
+  92%  { opacity: .5; }
+  100% { transform: translateY(112vh) translateX(90px) rotate(680deg); opacity: 0; }
+}
+@keyframes flicker {
+  from { transform: scaleX(1) scaleY(1); opacity: 1; }
+  to   { transform: scaleX(0.82) scaleY(1.12); opacity: 0.88; }
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+@media (max-width: 600px) {
+  .shayari-card { padding: 36px 22px; }
+  .letter-inner { width: 96%; }
+  .tier-base { width: 190px; }
+  .tier-mid { width: 130px; }
+  .tier-top { width: 85px; }
+  .cake-wrap { width: 190px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <p class="hero-eyebrow">the universe paused for a moment —</p>
+  <h1 class="hero-name">Arpita</h1>
+  <p class="hero-tag">Happy Birthday</p>
+  <div class="hero-line"></div>
+  <p class="hero-verse">"Aaj ek din aisa hai,<br>jab duniya ko teri zaroorat thi —<br>aur tu aayi."</p>
+  <p class="scroll-cue">✦ &nbsp; scroll &nbsp; ✦</p>
+</section>
+
+<!-- ═══ SHAYARI ═══ -->
+<section id="shayari">
+  <div class="petals">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+  </div>
+  <div class="shayari-card" id="shayariCard">
+    <p class="card-label">✦ &nbsp; kuch alfaaz tere liye &nbsp; ✦</p>
+    <div class="shayari-lines">
+      Tere janam se pehle,<br>
+      <span class="g">raaton mein ek sitar gum tha —</span><br>
+      aaya tu, aur aasmaan ko<br>
+      <span class="r">apna pata mil gaya.</span>
+      <div class="micro-line"></div>
+      Teri aankhon mein jo sapne hain,<br>
+      <span class="g">duniya unhe samajh nahi sakti —</span><br>
+      par jo hota hai samajhne waala,<br>
+      <span class="r">woh khush-naseeb hota hai.</span>
+      <div class="micro-line"></div>
+      Tu woh khushboo nahi<br>
+      jo phoolon se aati hai —<br>
+      <span class="g">tu woh hai jo dil mein utar jaati hai</span><br>
+      <span class="r">aur phir kabhi jaati nahi.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAKE ═══ -->
+<section id="cake-section">
+  <div class="cake-wrap">
+    <div class="candles-row">
+      <div class="candle c1" id="c1">
+        <div class="flame-wrap"><div class="flame-outer"></div></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="candle c2" id="c2">
+        <div class="flame-wrap"><div class="flame-outer"></div></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="candle c3" id="c3">
+        <div class="flame-wrap"><div class="flame-outer"></div></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="candle c4" id="c4">
+        <div class="flame-wrap"><div class="flame-outer"></div></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="candle c5" id="c5">
+        <div class="flame-wrap"><div class="flame-outer"></div></div>
+        <div class="candle-body"></div>
+      </div>
+    </div>
+    <div class="tier tier-top">
+      <div class="dots-row">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="tier tier-mid">
+      <div class="dots-row">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="tier tier-base">
+      <div class="dots-row">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <p class="cake-hint">~ make a wish ~</p>
+  </div>
+
+  <button class="blow-btn" id="blowBtn" onclick="blowCandles()">✦ &nbsp; Blow the candles &nbsp; ✦</button>
+  <div class="wish-reveal" id="wishReveal">Saari duaayein poori hon 🌟</div>
+</section>
+
+<!-- ═══ LETTER ═══ -->
+<section id="letter-section">
+  <div class="letter-inner" id="letterInner">
+    <p class="letter-tag">✦ &nbsp; sirf tere liye &nbsp; ✦</p>
+    <div class="letter-text">
+      <p>Arpita,</p>
+      <p>
+        Kuch log aise hote hain jinhe describe karna mushkil hota hai —
+        isliye nahi ki unme kuch khaas nahi,
+        balki isliye ki unke liye jo words hain,
+        <em>woh pehle se hi sab use kar chuke hain.</em>
+      </p>
+      <p>
+        Teri ek aadat hai — tu jab bhi hoti hai
+        kahin bhi, kamre ka rang badal jaata hai.
+        <strong>Yeh koi metaphor nahi hai.</strong>
+        Yeh woh cheez hai jo sirf
+        kuch log notice karte hain —
+        aur jo karte hain, woh bhoolte nahi.
+      </p>
+      <p>
+        Aaj tera din hai.
+        Toh ek kaam kar —
+        <em>thoda apne liye ji.</em>
+        Jo cheez tujhe khushi deti hai, woh kar.
+        Jo log tujhe safe feel karaate hain, unke paas reh.
+        Aur ek baar — sirf ek baar —
+        apni aankhein band kar aur feel kar
+        <strong>kitna zyada deserve karti hai tu yeh sab.</strong>
+      </p>
+      <p>
+        Naya saal laye tere liye
+        woh sab jo tu maangti nahi — kyunki tu maangti hi nahi —
+        par jo tujhe milna chahiye.
+        Dher saari khushiyaan. Dher saara pyaar. 🌙
+      </p>
+    </div>
+    <div class="letter-sign">Tumhara — ✦</div>
+  </div>
+</section>
+
+<!-- ═══ FINALE ═══ -->
+<section id="finale">
+  <canvas id="fwCanvas"></canvas>
+  <div class="finale-inner">
+    <h2 class="finale-big">Happy Birthday!</h2>
+    <p class="finale-sub">may every wish find its way back to you</p>
+    <div class="finale-emoji">🌸 &nbsp; ✨ &nbsp; 🌙 &nbsp; ✨ &nbsp; 🌸</div>
+  </div>
+</section>
+
+<script>
+// ── STARFIELD ──────────────────────────────────────────
+const SC = document.getElementById('starCanvas');
+const sx = SC.getContext('2d');
+let stars = [];
+
+function resizeStar() {
+  SC.width = window.innerWidth;
+  SC.height = window.innerHeight;
+  buildStars();
+}
+
+function buildStars() {
+  stars = [];
+  const n = Math.floor((SC.width * SC.height) / 2800);
+  for (let i = 0; i < n; i++) {
+    stars.push({
+      x: Math.random() * SC.width,
+      y: Math.random() * SC.height,
+      r: Math.random() * 1.4 + 0.2,
+      a: Math.random(),
+      spd: Math.random() * 0.006 + 0.002,
+      col: ['#ffffff','#c9a84c','#e8a0b0','#d0d8ff'][Math.floor(Math.random()*4)]
+    });
+  }
+}
+
+function drawStars() {
+  sx.clearRect(0, 0, SC.width, SC.height);
+  stars.forEach(s => {
+    s.a += s.spd;
+    if (s.a > 1 || s.a < 0) s.spd *= -1;
+    sx.beginPath();
+    sx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    sx.fillStyle = s.col;
+    sx.globalAlpha = Math.abs(s.a);
+    sx.fill();
+  });
+  sx.globalAlpha = 1;
+  requestAnimationFrame(drawStars);
+}
+
+resizeStar();
+drawStars();
+window.addEventListener('resize', resizeStar);
+
+// ── SCROLL REVEAL ──────────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.18 });
+[document.getElementById('shayariCard'), document.getElementById('letterInner')].forEach(el => io.observe(el));
+
+// ── CAKE + CANDLES ─────────────────────────────────────
+function blowCandles() {
+  const candles = document.querySelectorAll('.candle');
+  candles.forEach((c, i) => setTimeout(() => c.classList.add('out'), i * 160));
+  document.getElementById('blowBtn').disabled = true;
+  document.getElementById('blowBtn').style.opacity = '0.4';
+  setTimeout(() => {
+    document.getElementById('wishReveal').classList.add('show');
+    triggerMiniFireworks();
+  }, 1000);
+}
+
+// ── FIREWORKS ──────────────────────────────────────────
+const FW = document.getElementById('fwCanvas');
+const fx = FW.getContext('2d');
+let fwParts = [];
+let fwActive = false;
+
+function sizeFW() {
+  FW.width = FW.offsetWidth;
+  FW.height = FW.offsetHeight;
+}
+
+class FWParticle {
+  constructor(x, y, col) {
+    this.x = x; this.y = y;
+    this.vx = (Math.random() - 0.5) * 9;
+    this.vy = (Math.random() - 0.5) * 9 - 2.5;
+    this.a = 1;
+    this.col = col;
+    this.r = Math.random() * 2.2 + 0.8;
+    this.decay = Math.random() * 0.014 + 0.009;
+    this.trail = [];
+  }
+  update() {
+    this.trail.push({ x: this.x, y: this.y, a: this.a });
+    if (this.trail.length > 4) this.trail.shift();
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.09;
+    this.vx *= 0.99;
+    this.a -= this.decay;
+  }
+  draw() {
+    this.trail.forEach((t, i) => {
+      fx.beginPath();
+      fx.arc(t.x, t.y, this.r * 0.5, 0, Math.PI * 2);
+      fx.fillStyle = this.col;
+      fx.globalAlpha = t.a * (i / this.trail.length) * 0.4;
+      fx.fill();
+    });
+    fx.beginPath();
+    fx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    fx.fillStyle = this.col;
+    fx.globalAlpha = this.a;
+    fx.fill();
+    fx.globalAlpha = 1;
+  }
+}
+
+function burst(x, y) {
+  const palette = ['#c9a84c','#e8a0b0','#ffffff','#f0dcac','#b19cd9','#ff9ff3','#a8edea','#f472b6'];
+  for (let i = 0; i < 65; i++) {
+    fwParts.push(new FWParticle(x, y, palette[Math.floor(Math.random() * palette.length)]));
+  }
+}
+
+function fwLoop() {
+  if (!fwActive) return;
+  fx.clearRect(0, 0, FW.width, FW.height);
+  fwParts = fwParts.filter(p => p.a > 0);
+  fwParts.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(fwLoop);
+}
+
+let fwTimer;
+function startFireworks(duration = 6000) {
+  sizeFW();
+  fwActive = true;
+  fwLoop();
+  const interval = setInterval(() => {
+    burst(
+      FW.width * (0.15 + Math.random() * 0.7),
+      FW.height * (0.1 + Math.random() * 0.6)
+    );
+  }, 380);
+  setTimeout(() => {
+    clearInterval(interval);
+    setTimeout(() => { fwActive = false; }, 3500);
+  }, duration);
+}
+
+function triggerMiniFireworks() {
+  const cakeSection = document.getElementById('cake-section');
+  const rect = cakeSection.getBoundingClientRect();
+  startFireworks(4000);
+}
+
+// Auto-trigger on finale visibility
+const finaleObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !fwActive) startFireworks(7000);
+  });
+}, { threshold: 0.3 });
+finaleObs.observe(document.getElementById('finale'));
+
+window.addEventListener('resize', sizeFW);
+</script>
+</body>
+</html>
